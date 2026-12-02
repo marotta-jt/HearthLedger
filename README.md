@@ -10,6 +10,7 @@ A self-built household finance app, covering net worth, transactions, budgets, g
 | Doc | Purpose |
 |---|---|
 | [CONTEXT.md](CONTEXT.md) | Domain glossary |
+| [docs/domain-rules.md](docs/domain-rules.md) | How domain concepts behave |
 | [docs/roadmap.md](docs/roadmap.md) | Build order, constraints, deferred work |
 | [docs/architecture/](docs/architecture/README.md) | Architecture topics and their status |
 | [docs/adr/](docs/adr/) | Architecture decision records |
