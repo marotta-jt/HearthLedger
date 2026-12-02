@@ -13,10 +13,11 @@ Status: **designed**. This doc is based on Anthropic's AI-native SDLC playbook (
 
 ```mermaid
 flowchart LR
-  I[Intent] --> S[Spec] --> P[Plan] --> B[Build] --> R[Review] --> L[Release]
+  D[Breakdown] --> I[Intent]
+  I --> S[Spec] --> P[Plan] --> B[Build] --> R[Review] --> L[Release]
   L -. incident / learning .-> I
   classDef human fill:#fde68a,stroke:#b45309
-  class I,S,P,R,L human
+  class D,I,S,P,R,L human
 ```
 
 Highlighted stages end in a human checkpoint. In this project every human role (product owner, tech lead, code owner, release manager) is the same person.
@@ -31,6 +32,34 @@ Highlighted stages end in a human checkpoint. In this project every human role (
 | Release | TBD (architecture topic 8) | TBD (architecture topic 8) | Authorize production |
 
 `superpowers:test-driven-development` is the only TDD skill; `mattpocock-skills:tdd` is not used.
+
+## Stage 0: Breakdown (per phase)
+
+Breakdown runs once per phase, before any of that phase's Issues enter Intent. It turns a phase from [roadmap.md](../roadmap.md) into Issues. It is held once the phase is next in line, and may overlap the previous phase's closing work.
+
+| | |
+|---|---|
+| Input | The phase's roadmap entry (goal and exit criteria), the `domain-rules.md` sections it touches, and the architecture docs for its topics |
+| Artifact | The phase's Issues in its Milestone. No `intent.md`: the roadmap entry already is the phase's intent. |
+| Skill | mattpocock-skills:grill-with-docs |
+| Human checkpoint | Accept the Issue list |
+
+**Slicing rule.** Each Issue is a vertical, user-visible capability: schema, RLS, shared logic and the UI shells for one cluster of glossary concepts. Never slice by layer or by platform. An Issue is the right size when:
+
+1. Its spec and plan fit in one agent session, needing only a few `domain-rules.md` sections and one or two architecture docs.
+2. It has a single Risk Tier.
+3. It can be demonstrated or tested on its own.
+
+**Steps.**
+
+1. Split the phase into Issues by the slicing rule. Exit criteria are not units of work: split the ones that bundle several capabilities, and turn gate-like ones ("used for 2 weeks", "access approved") into acceptance criteria or a checklist.
+2. Give each Issue a Risk Tier, a "Depends on" line, and the exit criteria it covers.
+3. Create Issues for architecture topics that this phase's breakdown owns (see the topic table in the [architecture README](README.md)).
+4. **Coverage check.** Every exit criterion is covered by at least one Issue, and no Issue covers none. A criterion with no Issue means the breakdown is not done.
+
+Each Issue's own intent stays short and links to the roadmap entry and the `domain-rules.md` sections it needs, never copying them. That keeps a session's context bounded to its Issue, however large the phase.
+
+**Reuse.** The procedure, slicing rule, coverage check and Issue template belong to the plugin. The roadmap, the Risk Tier triggers and the glossary belong to the project. The plugin assumes only a roadmap file with a fixed shape (phase, goal, exit-criteria bullets) and a glossary, so the coverage check can be automated.
 
 ## Risk Tiers
 
@@ -85,6 +114,8 @@ Stage skills are thin orchestrators. They invoke upstream skills (Superpowers, m
 ## Deferred to plugin implementation
 
 - Templates for `intent.md`, `spec.md` and `plan.md`. The playbook provides none.
+- The fixed roadmap shape that the Breakdown coverage check parses, the breakdown Issue template, and the check itself.
+- Whether Risk Tier triggers need narrowing, since "money calculations" and RLS cover most work in Phases 1–6.
 - Concrete stage-gate hooks and the Action that derives Stage.
 - Whether plugins can declare dependencies on other plugins, or whether required plugins are listed in each project's `.claude/settings.json` instead. Not yet verified.
 - The plugin's name.
