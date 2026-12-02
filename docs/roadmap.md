@@ -43,7 +43,7 @@ Make it possible to build features safely.
 - The basic workflow tooling is working: Issue templates, a PR template with a Phase exit checklist, the project board, and automatic Stage updates. A test Issue has moved through every Stage automatically.
 - A dev environment exists for Supabase and the Plaid sandbox.
 - A **walking skeleton** runs end to end on Android and iOS: sign in → connect a Plaid sandbox institution → see one Account balance. Web ships in Phase 3 ([topic 4 A12](architecture/04-kmp-app-architecture.md#decisions)).
-- CI builds Android and iOS and compiles shared code for wasmJs, and the quality gates from topic 6 are required on `main`.
+- CI builds Android and iOS and compiles shared code and the Compose UI for wasmJs, and the quality gates from topic 6 are required on `main`.
 
 ### Phase 1: Accounts & Net Worth
 
