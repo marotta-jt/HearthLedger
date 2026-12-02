@@ -25,7 +25,7 @@ An Admin's offer for one person, identified by email address, to join the Househ
 _Avoid_: Invitation link, referral, sign-up
 
 **Member Role**:
-A Member's authority over the Household itself: **Admin** (may invite and remove Members and delete the Household) or **Standard** (may not).
+A Member's authority over the Household itself: **Admin** (may invite and remove Members, change Member Roles, and delete the Household) or **Standard** (may not).
 _Avoid_: Permission, access level
 
 ### Accounts
