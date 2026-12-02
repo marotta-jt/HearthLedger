@@ -4,7 +4,7 @@ Status: **designed**. This doc is based on Anthropic's AI-native SDLC playbook (
 
 ## Principles
 
-- **Files carry the content; each stage leaves an artifact.** Every stage leaves an artifact that the next stage reads, normally a committed file (Breakdown's is the phase's Issues), and git history is the audit trail.
+- **Files carry the content; each stage leaves an artifact.** Every stage leaves an artifact that the next stage reads, normally a committed file (Breakdown's is the phase's Issues), and git history, plus the Issues for Breakdown, is the audit trail.
 - **Advisory vs enforced.** `AGENTS.md` and skills guide agents. Anything that must always hold is enforced by a hook, CI, or branch protection.
 - **Reuse before inventing.** Existing skills (Superpowers, mattpocock-skills) handle each stage. We add only criteria and glue.
 - **Evidence before "done".** An agent claims completion only by showing the output of the verifying command.
@@ -40,7 +40,7 @@ Breakdown runs once per phase; Spec through Release run once per Issue. Whether 
 
 Breakdown turns a phase from [roadmap.md](../roadmap.md) into Issues. For when it is held, see the roadmap's [planning levels](../roadmap.md#planning-levels).
 
-- **Input:** the phase's roadmap entry (goal and exit criteria), the `domain-rules.md` sections it touches, and the architecture docs already Designed for it.
+- **Input:** the phase's roadmap entry (goal and exit criteria), the `domain-rules.md` sections it touches, and the architecture docs already Designed for it, if any.
 - **Artifact:** the phase's `intent.md` in `docs/work/phase-<n>-slug/`, and the phase's Issues in its Milestone.
 - **Skill:** mattpocock-skills:grill-with-docs.
 - **Checkpoint:** accept the phase intent, then the Issue list.
@@ -62,7 +62,7 @@ Foundation Issues (infrastructure, tooling, CI) and architecture-topic Issues ar
 3. Create Issues for the architecture topics this phase's breakdown owns (see the topic table in the [architecture README](README.md)).
 4. **Coverage check.** Every exit criterion is covered by at least one Issue; a criterion with no Issue means the breakdown is not done. Foundation and topic Issues may cover no criterion.
 
-**Phase intent.** The phase's `intent.md` states why the phase exists and what it must achieve, in the project's glossary terms. It is short, and links to the roadmap entry and the `domain-rules.md` sections the phase needs instead of copying them. Every Issue links to it, so each session gets the phase's context without loading the whole roadmap.
+**Phase intent.** The phase's `intent.md` states why the phase exists and what it must achieve, in the project's glossary terms. It is short, and links to the roadmap entry and the `domain-rules.md` sections the phase needs instead of copying them. It is written during Breakdown, while an Issue's own artifacts are written when it is picked up ([roadmap](../roadmap.md#planning-levels)). Every Issue links to the phase intent, so each session gets the phase's context without loading the whole roadmap.
 
 **Reuse.** The Stage 0 procedure, slicing rule, coverage check and Issue template belong to the plugin; the roadmap, Risk Tier triggers and glossary belong to the project (see [Packaging for reuse](#packaging-for-reuse)). The plugin will need the roadmap in a fixed shape; defining it is [deferred](#deferred-to-plugin-implementation).
 
