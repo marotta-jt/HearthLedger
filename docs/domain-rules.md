@@ -65,8 +65,10 @@ These are behavioral rules that use the terms in [CONTEXT.md](../CONTEXT.md). Th
   - Parametric: draws from a fitted distribution.
   - Deterministic: one fixed rate.
 - A Withdrawal Strategy reduces pre-tax balances by one flat effective tax rate per Scenario.
+- A saved Net Worth Forecast result is visible only to the Member who ran it, because it may reflect Private Accounts that other Members cannot see.
 
-## AI
+## AI & Suggestions
 
 - The AI acts on behalf of one Member and sees only what that Member can see.
 - The AI never changes data directly. Every change is a Suggestion that a Member must accept.
+- The Asset Class Mix Refresh also changes nothing directly. It only proposes Suggestions, which any Member may accept or reject, because Asset Class Mixes are Household-wide.

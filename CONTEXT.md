@@ -87,8 +87,12 @@ One of a fixed set of investment categories: US Stock, International Stock, Bond
 _Avoid_: Sector, fund type
 
 **Asset Class Mix**:
-The percentage of one security that falls into each Asset Class, looking through blended funds (e.g. a 2055 target-date fund ≈ 54% US Stock / 36% International Stock / 10% Bonds).
+A Household-wide record of the percentage of one security that falls into each Asset Class, looking through blended funds (e.g. a 2055 target-date fund ≈ 54% US Stock / 36% International Stock / 10% Bonds).
 _Avoid_: Composition, breakdown
+
+**Asset Class Mix Refresh**:
+The periodic update of Asset Class Mixes from public fund holdings filings.
+_Avoid_: Fund data update, refresh job
 
 **Target Allocation**:
 The desired percentage per Asset Class across the Household's included Investment Accounts, treated as one portfolio.
@@ -249,5 +253,9 @@ _Avoid_: Drawdown plan, decumulation
 ### AI
 
 **Suggestion**:
-A change proposed by the AI on behalf of a Member (e.g. re-categorize Transactions, create a Rule) that has no effect until a Member accepts it.
+A proposed change (e.g. re-categorize Transactions, create a Rule, update an Asset Class Mix) that has no effect until a Member accepts it. It comes from the AI acting for a Member, or from the Asset Class Mix Refresh.
 _Avoid_: Recommendation, action, insight
+
+**Digest**:
+A periodic summary of the Household's finances prepared for one Member, containing only what that Member can see.
+_Avoid_: Newsletter, recap, summary email
