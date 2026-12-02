@@ -1,6 +1,6 @@
 # AGENTS.md
 
-HearthLedger is a household personal-finance app: Kotlin Multiplatform sharing domain and data logic only, with presentation written per UI toolkit ([topic 4 A2–A3](docs/architecture/04-kmp-app-architecture.md#decisions)): Compose on Android and web (web from Phase 3), SwiftUI on iOS, Supabase, and Plaid. **No code exists yet.** Design docs come first.
+HearthLedger is a household personal-finance app: Kotlin Multiplatform shared domain and data logic, with presentation per UI toolkit ([topic 4 A2–A3](docs/architecture/04-kmp-app-architecture.md#decisions)): Compose on Android and web, SwiftUI on iOS; Supabase; and Plaid. **No code exists yet.** Design docs come first.
 
 ## Where are we?
 
