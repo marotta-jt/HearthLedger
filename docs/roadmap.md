@@ -16,8 +16,8 @@ flowchart LR
 | Level | What it is | Where it lives | When its detail is written |
 |---|---|---|---|
 | **Phase** | A major capability with exit criteria | This file (definition); a GitHub Milestone (state) | Now, in this file. Exit criteria are refined when the phase starts. |
-| **Unit of work** | One deliverable within a phase | A GitHub Issue in the phase's Milestone, labelled with its Risk Tier | In the phase's **breakdown session**, which turns the phase into Issues. It is held once the phase is next in line. |
-| **Artifacts** | Intent, spec, plan for one unit of work | `docs/work/<issue#>-slug/` (High tier) or the Issue body (Low tier) | **Just in time**, when that Issue is picked up ([workflow](architecture/00-workflow.md)) |
+| **Unit of work** | One deliverable within a phase | A GitHub Issue in the phase's Milestone, labelled with its Risk Tier | In the phase's **breakdown session** ([Stage 0](architecture/00-workflow.md#stage-0-breakdown-per-phase)), which turns the phase into Issues. It is held once the phase is next in line. |
+| **Artifacts** | Intent, spec, plan for one unit of work | `docs/work/<issue#>-slug/` (High tier) or the Issue template's fields (Low tier) | **Just in time**, when that Issue is picked up ([workflow](architecture/00-workflow.md)) |
 
 Nothing is specified further ahead than its level requires. A deferred item gets no detail until it is promoted into a phase.
 
