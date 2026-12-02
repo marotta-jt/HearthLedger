@@ -11,6 +11,9 @@ These are behavioral rules that use the terms in [CONTEXT.md](../CONTEXT.md). Th
 - The first Members of the Household (the founding couple) are both Admins.
 - A person becomes a Member only by accepting an Invite. Only an Admin can send one, and it can be accepted only with the email address it was sent to.
 - When a Member is removed, their Institution Connections and the Accounts they own alone are deleted. Their Joint Accounts stay with the remaining Owners. The last Admin cannot be removed.
+  - Goal Allocations from deleted Accounts are removed, which can make a Goal Underfunded. Nothing is reallocated automatically.
+  - Transactions on remaining Accounts that had the removed Member as Spender keep no Spender.
+  - The removed Member's saved Net Worth Forecast results and their pending Suggestions are deleted.
 - Only an Admin can change a Member Role. The last Admin cannot be demoted.
 
 ## Account Visibility
