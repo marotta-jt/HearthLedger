@@ -9,23 +9,27 @@ flowchart LR
   P0["Phase 0<br/>Foundation"] --> P1["Phase 1<br/>Accounts &<br/>Net Worth"] --> P2["Phase 2<br/>Transactions"] --> P3["Phase 3<br/>Reporting"] --> P4["Phase 4<br/>Budgets"] --> P5["Phase 5<br/>Goals"] --> P6["Phase 6<br/>Forecasting"] --> P7["Phase 7<br/>AI &<br/>automation"]
 ```
 
-Phases run strictly in order. A phase starts only when the previous phase's exit criteria are all met.
+**Building** in a phase starts only after the previous phase's Milestone is closed. A phase's design work (its architecture topics) and its breakdown into Issues may start while the previous phase is finishing, e.g. during Phase 1's real-use trial.
 
 ## Planning levels
 
 | Level | What it is | Where it lives | When its detail is written |
 |---|---|---|---|
 | **Phase** | A major capability with exit criteria | This file (definition); a GitHub Milestone (state) | Now, in this file. Exit criteria are refined when the phase starts. |
-| **Unit of work** | One deliverable within a phase | A GitHub Issue in the phase's Milestone, labelled with its Risk Tier | At **phase start**, in a breakdown session that turns the phase into Issues |
+| **Unit of work** | One deliverable within a phase | A GitHub Issue in the phase's Milestone, labelled with its Risk Tier | In the phase's **breakdown session**, which turns the phase into Issues. It is held once the phase is next in line. |
 | **Artifacts** | Intent, spec, plan for one unit of work | `docs/work/<issue#>-slug/` (High tier) or the Issue body (Low tier) | **Just in time**, when that Issue is picked up ([workflow](architecture/00-workflow.md)) |
 
 Nothing is specified further ahead than its level requires. A deferred item gets no detail until it is promoted into a phase.
 
 ## Tracking
 
-- **Phase state** comes from its GitHub Milestone (open, closed, % of Issues done). A phase is complete when its exit criteria are met, and then its Milestone is closed. This file has no status column, so state cannot drift here.
-- **Unit-of-work state** is the Issue's Stage on the project board, set automatically from merged artifacts.
-- **Architecture topic state** lives in the [architecture README](architecture/README.md). A topic is done when its doc is merged.
+Every kind of state has exactly one home, and it is in GitHub, not in a doc.
+
+| State | Home | How it changes |
+|---|---|---|
+| Phase | Its GitHub Milestone (open or closed) | Closed by the PR that meets the phase's last exit criterion, which ticks the **Phase exit** checklist in the PR template. This step is manual; tying it to a reviewed PR is what keeps it from being forgotten. |
+| Architecture topic | Its topic Issue (open, or closed = Designed) | Closed by the PR that merges the topic's doc (`Closes #N`) |
+| Unit of work | Its Issue's Stage on the project board | Set automatically from merged artifacts (once the workflow tooling exists) |
 
 ## Phases and exit criteria
 
@@ -35,8 +39,9 @@ Exit criteria for later phases are drafts and get refined at phase start.
 
 Make it possible to build features safely.
 
-- Every architecture topic assigned to Phase 0 in the [architecture README](architecture/README.md) is Designed.
-- The basic workflow tooling is working: Issue and PR templates, the project board, and automatic Stage updates. A test Issue has moved through every Stage automatically.
+- Every architecture topic Issue in the Phase 0 Milestone is closed.
+- The basic workflow tooling is working: Issue templates, a PR template with a Phase exit checklist, the project board, and automatic Stage updates. A test Issue has moved through every Stage automatically.
+- A dev environment exists for Supabase and the Plaid sandbox.
 - A **walking skeleton** runs end to end on Android, iOS and web: sign in → connect a Plaid sandbox institution → see one Account balance.
 - CI builds all three platforms, and the quality gates from topic 6 are required on `main`.
 
@@ -47,9 +52,12 @@ Make it possible to build features safely.
 - Daily Balance Snapshots feed Net Worth and its history, in both the Household View and the Member View.
 - Investment Return is shown per Account and per group of Accounts.
 - Closed Accounts and sync-failure alerts work.
-- Both Members use it daily with their real Accounts.
+- A production environment is live, and Plaid production access is approved (topic 8's production scope).
+- Both Members have used it with their real Accounts for at least 2 consecutive weeks.
 
 ### Phase 2: Transactions
+
+Order within the phase: the basics come first and Splits come after. The Monarch import must land before Phase 3, so reports start with years of data.
 
 - Transactions sync with Categories, Spender, Pending Transactions, Overrides, Rules and Transfer matching.
 - Splits work.
@@ -74,9 +82,12 @@ Make it possible to build features safely.
 - Cash Flow Forecasts work from confirmed Recurring Series.
 - Net Worth Forecasts work under Scenarios, with Member Profiles, Contribution Schedules, Return Models, Glide Paths and Withdrawal Strategies.
 - Two Scenarios can be compared side by side.
-- Goal Forecasts and Spending Trend Forecasts may follow within this phase or be deferred.
+
+Not required to exit: Goal Forecasts and Spending Trend Forecasts. They may land in this phase or be deferred.
 
 ### Phase 7: AI & automation
+
+The AI ships last, but the data-access seam it uses is designed early, in architecture topic 1.
 
 - An MCP server is available. It acts as one Member, sees only what that Member can see, and offers read tools.
 - Suggestions can be accepted or rejected, with an audit trail.
