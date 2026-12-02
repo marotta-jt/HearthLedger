@@ -32,14 +32,8 @@ State lives in GitHub, not in docs. Check, in order:
 
 ## Agent skills
 
-### Issue tracker
+Configuration read by the mattpocock-skills engineering skills:
 
-Issues live in GitHub Issues (marotta-jt/HearthLedger), via the `gh` CLI. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default vocabulary: needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: `CONTEXT.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+- [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): GitHub Issues via `gh`
+- [docs/agents/triage-labels.md](docs/agents/triage-labels.md): intake labels for `/triage`
+- [docs/agents/domain.md](docs/agents/domain.md): single-context domain docs
