@@ -5,6 +5,7 @@ These are behavioral rules that use the terms in [CONTEXT.md](../CONTEXT.md). Th
 ## Constraints
 
 - All amounts are in USD.
+- The Household has one time zone, a Household setting that defaults to the founding Admin's device time zone. Balance Snapshot days and Budget months are dates in that time zone.
 
 ## People & roles
 
@@ -41,7 +42,9 @@ These are behavioral rules that use the terms in [CONTEXT.md](../CONTEXT.md). Th
 - **Rules** apply to new Transactions automatically, and to past Transactions only when a Member applies them explicitly.
 - A split Transaction counts toward Budgets and reports only through its Splits. Each Split counts toward its own Category Budget.
 - **Pending Transactions** count in Budgets and reports, visibly marked. Each is replaced by its posted Transaction when that arrives. Whether pending Transactions appear depends on the institution.
+  - Overrides on a Pending Transaction carry over to its posted Transaction. Splits carry over only if the amount is unchanged; otherwise they are dropped and the Transaction is flagged for a Member to resolve.
 - **Import Cutover** defaults to the date of the Account's earliest aggregator Transaction, which prevents duplicate imported and aggregated history.
+  - Until an Account has imported history, its Import Cutover moves earlier whenever older aggregator history arrives. Once it has imported history, the cutover is fixed, and aggregator history dated before it is not kept.
 
 ## Budgets
 
