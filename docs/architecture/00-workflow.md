@@ -4,7 +4,7 @@ Status: **designed**. This doc is based on Anthropic's AI-native SDLC playbook (
 
 ## Principles
 
-- **Files carry the content; each stage leaves an artifact.** Every stage leaves an artifact that the next stage reads, normally a committed file (Breakdown's is the phase's Issues), and git history, plus the Issues for Breakdown, is the audit trail.
+- **Files carry the content; each stage leaves an artifact.** Every stage leaves an artifact that the next stage reads, a committed file (Breakdown also produces the phase's Issues). Git history is the audit trail, with the Issues as Breakdown's record.
 - **Advisory vs enforced.** `AGENTS.md` and skills guide agents. Anything that must always hold is enforced by a hook, CI, or branch protection.
 - **Reuse before inventing.** Existing skills (Superpowers, mattpocock-skills) handle each stage. We add only criteria and glue.
 - **Evidence before "done".** An agent claims completion only by showing the output of the verifying command.
