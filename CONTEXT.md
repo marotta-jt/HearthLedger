@@ -20,8 +20,12 @@ _Avoid_: User, customer, person
 The identity a Member signs in to HearthLedger with. It proves who the Member is but is not the Member.
 _Avoid_: User, account, profile
 
+**Invite**:
+An Admin's offer for one person, identified by email address, to join the Household as a Member.
+_Avoid_: Invitation link, referral, sign-up
+
 **Member Role**:
-A Member's authority over the Household itself: **Admin** (may invite and remove Members and delete the Household) or **Standard** (may not).
+A Member's authority over the Household itself: **Admin** (may invite and remove Members, change Member Roles, and delete the Household) or **Standard** (may not).
 _Avoid_: Permission, access level
 
 ### Accounts
