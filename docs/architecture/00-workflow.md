@@ -13,7 +13,7 @@ Status: **designed**. This doc is based on Anthropic's AI-native SDLC playbook (
 
 ```mermaid
 flowchart LR
-  D["Breakdown (per phase)"] --> I["Intent (per Issue)"]
+  D["Breakdown (per phase)"] --> I[Intent]
   I --> S[Spec] --> P[Plan] --> B[Build] --> R[Review] --> L[Release]
   L -. incident / learning .-> I
   classDef human fill:#fde68a,stroke:#b45309
@@ -24,7 +24,7 @@ Highlighted stages end in a human checkpoint. In this project every human role (
 
 | Stage | Artifact | Skill(s) | Human checkpoint |
 |---|---|---|---|
-| Breakdown (per phase) | The phase's Issues | mattpocock-skills:grill-with-docs | Accept the Issue list |
+| Breakdown (per phase) | Phase `intent.md` and the phase's Issues | mattpocock-skills:grill-with-docs | Accept intent and the Issue list |
 | Intent | `intent.md` | mattpocock-skills:grill-with-docs | Accept intent |
 | Spec | `spec.md` | mattpocock-skills:grill-with-docs, mattpocock-skills:domain-modeling | Sign off spec |
 | Plan | `plan.md` | superpowers:writing-plans | Accept plan (no edits before this) |
@@ -32,7 +32,7 @@ Highlighted stages end in a human checkpoint. In this project every human role (
 | Review | PR + review findings | /code-review (see [Code review](#code-review)), superpowers:verification-before-completion | Approve PR |
 | Release | TBD (architecture topic 8) | TBD (architecture topic 8) | Authorize production |
 
-Breakdown runs once per phase; every later stage runs once per Issue. The incident/learning loop re-enters at Intent: a learning is filed as a new Issue, with its Risk Tier and "Depends on" set when it is filed, and does not trigger a new Breakdown. See [Stage 0](#stage-0-breakdown-per-phase).
+Breakdown runs once per phase; Spec through Release run once per Issue. Whether Intent also runs per Issue is open (see [Deferred](#deferred-to-plugin-implementation)). The incident/learning loop re-enters at Intent: a learning is filed as a new Issue, with its Risk Tier and "Depends on" set when it is filed, and does not trigger a new Breakdown. See [Stage 0](#stage-0-breakdown-per-phase).
 
 `superpowers:test-driven-development` is the only TDD skill; `mattpocock-skills:tdd` is not used.
 
@@ -41,9 +41,9 @@ Breakdown runs once per phase; every later stage runs once per Issue. The incide
 Breakdown turns a phase from [roadmap.md](../roadmap.md) into Issues. For when it is held, see the roadmap's [planning levels](../roadmap.md#planning-levels).
 
 - **Input:** the phase's roadmap entry (goal and exit criteria), the `domain-rules.md` sections it touches, and the architecture docs already Designed for it.
-- **Artifact:** the phase's Issues in its Milestone. The roadmap entry is the phase's intent, so there is no phase-level `intent.md`.
+- **Artifact:** the phase's `intent.md` in `docs/work/phase-<n>-slug/`, and the phase's Issues in its Milestone.
 - **Skill:** mattpocock-skills:grill-with-docs.
-- **Checkpoint:** accept the Issue list.
+- **Checkpoint:** accept the phase intent, then the Issue list.
 
 **Slicing rule.** Each Issue is a vertical, capability-sized slice: schema, RLS, shared logic and the UI shells for one cluster of glossary concepts. Do not slice by layer or by platform. An Issue is the right size when:
 
@@ -62,7 +62,7 @@ Foundation Issues (infrastructure, tooling, CI) and architecture-topic Issues ar
 3. Create Issues for the architecture topics this phase's breakdown owns (see the topic table in the [architecture README](README.md)).
 4. **Coverage check.** Every exit criterion is covered by at least one Issue; a criterion with no Issue means the breakdown is not done. Foundation and topic Issues may cover no criterion.
 
-**Intent per Issue.** A High-tier Issue gets its own `intent.md` in its work folder. It is short, and links to the roadmap entry and the `domain-rules.md` sections the Issue needs instead of copying them. The Issue body stays a summary plus a link to that folder. For Low-tier Issues, see [Risk Tiers](#risk-tiers). This keeps each session's context bounded to its own Issue, however large the phase.
+**Phase intent.** The phase's `intent.md` states why the phase exists and what it must achieve, in the project's glossary terms. It is short, and links to the roadmap entry and the `domain-rules.md` sections the phase needs instead of copying them. Every Issue links to it, so each session gets the phase's context without loading the whole roadmap.
 
 **Reuse.** The Stage 0 procedure, slicing rule, coverage check and Issue template belong to the plugin; the roadmap, Risk Tier triggers and glossary belong to the project (see [Packaging for reuse](#packaging-for-reuse)). The plugin will need the roadmap in a fixed shape; defining it is [deferred](#deferred-to-plugin-implementation).
 
@@ -120,6 +120,7 @@ Stage skills are thin orchestrators. They invoke upstream skills (Superpowers, m
 ## Deferred to plugin implementation
 
 - Templates for `intent.md`, `spec.md` and `plan.md`. The playbook provides none.
+- Whether each Issue gets its own `intent.md` (and when it is written), or inherits the phase's intent. Decide after the first phase's breakdown.
 - The fixed roadmap shape that the Breakdown coverage check parses, the breakdown Issue template, and the check itself.
 - Whether the Risk Tier triggers need narrowing, because most Phase 1–6 work touches money calculations or RLS.
 - Concrete stage-gate hooks and the Action that derives Stage.
