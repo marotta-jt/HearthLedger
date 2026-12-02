@@ -14,6 +14,7 @@ These are behavioral rules that use the terms in [CONTEXT.md](../CONTEXT.md). Th
   - Goal Allocations from deleted Accounts are removed, so those Goals' progress drops. Nothing is reallocated automatically.
   - Transactions on remaining Accounts that had the removed Member as Spender keep no Spender.
   - The removed Member's saved Net Worth Forecast results and their pending Suggestions are deleted.
+  - Their Member Profile and Contribution Schedules are removed from every Scenario.
 - Only an Admin can change a Member Role. The last Admin cannot be demoted.
 
 ## Account Visibility
