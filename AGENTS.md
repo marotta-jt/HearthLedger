@@ -29,3 +29,11 @@ State lives in GitHub, not in docs. Check, in order:
 - Diagrams are Mermaid (C4 levels for architecture).
 - This repo is public. Never commit real financial data, credentials, or tokens; fixtures must be synthetic.
 - Show the verifying command's output before claiming any work is done.
+
+## Agent skills
+
+Configuration read by the mattpocock-skills engineering skills:
+
+- [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): GitHub Issues via `gh`
+- [docs/agents/triage-labels.md](docs/agents/triage-labels.md): intake labels for `/triage`
+- [docs/agents/domain.md](docs/agents/domain.md): single-context domain docs
