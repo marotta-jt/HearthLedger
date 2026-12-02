@@ -80,7 +80,7 @@ flowchart TB
   android & ios & web -->|"Sign in"| auth
   android & ios & web -->|"Read/write as the Member (HTTPS)"| api
   android & ios & web -->|"Connect, on-demand sync (HTTPS, Member JWT)"| fnPlaid
-  android & ios & web -->|"Plaid Link SDK"| plaid
+  android & ios & web -->|"Plaid Link (web: Hosted Link, topic 4 A7)"| plaid
   api --> db
   fnPlaid -->|"Plaid API"| plaid
   plaid -->|"Webhooks"| fnPlaid
