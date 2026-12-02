@@ -1,6 +1,6 @@
 # 00 — AI-driven development workflow
 
-Status: **in design**. This doc is based on Anthropic's AI-native SDLC playbook (see [research notes](../research/ai-native-sdlc-playbook.md)), adapted for one human working with AI agents.
+Status: **designed**. This doc is based on Anthropic's AI-native SDLC playbook (see [research notes](../research/ai-native-sdlc-playbook.md)), adapted for one human working with AI agents.
 
 ## Principles
 
@@ -23,12 +23,12 @@ Highlighted stages end in a human checkpoint. In this project every human role (
 
 | Stage | Artifact | Skill(s) | Human checkpoint |
 |---|---|---|---|
-| Intent | `intent.md` | grill-with-docs | Accept intent |
-| Spec | `spec.md` | grill-with-docs, domain-modeling | Sign off spec |
+| Intent | `intent.md` | mattpocock-skills:grill-with-docs | Accept intent |
+| Spec | `spec.md` | mattpocock-skills:grill-with-docs, mattpocock-skills:domain-modeling | Sign off spec |
 | Plan | `plan.md` | superpowers:writing-plans | Accept plan (no edits before this) |
 | Build | diff + tests | superpowers:subagent-driven-development, superpowers:test-driven-development | none |
-| Review | PR + review findings | /code-review (required locally before a PR), superpowers:verification-before-completion | Approve PR |
-| Release | release record | TBD (architecture topic 8) | Authorize production |
+| Review | PR + review findings | /code-review (see [Code review](#code-review)), superpowers:verification-before-completion | Approve PR |
+| Release | TBD (architecture topic 8) | TBD (architecture topic 8) | Authorize production |
 
 `superpowers:test-driven-development` is the only TDD skill; `mattpocock-skills:tdd` is not used.
 
@@ -57,7 +57,7 @@ Each kind of information has exactly one home:
 
 - An Issue is a short summary plus a link to its work folder. It never copies spec content.
 - **Stage is derived, not hand-set.** A GitHub Action sets the board's Stage field from which artifacts have been merged, so the board cannot drift from the repo.
-- Low-tier work has no folder. The Issue template's intent and acceptance criteria act as the spec, and the board skips Spec and Plan.
+- For Low-tier work (see [Risk Tiers](#risk-tiers)), the board skips Spec and Plan.
 - A PR closes its Issue.
 - CI blocks advancing a stage until that stage's artifact exists.
 - This document's Mermaid diagram is the source of truth for the workflow picture; polished visuals are produced from it.
