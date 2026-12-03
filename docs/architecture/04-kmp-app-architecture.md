@@ -4,7 +4,7 @@ Status: **designed** (grill-with-docs session for [#5](https://github.com/marott
 
 This doc covers how client code is layered, what each platform shares, where topic 3's sync pieces live, how async work and errors are modeled, how dependencies and configuration are wired, and how the client handles sessions. Terms follow [CONTEXT.md](../../CONTEXT.md). Decisions are numbered **A1…** so they stay distinct from topic 1's D1–D14, topic 2's S1–S24 and topic 3's DS1–DS17.
 
-It sets principles and constraints only. The Gradle module graph and dependency rules belong to topic 5 ([#6](https://github.com/marotta-jt/HearthLedger/issues/6)). Class names and call sequences belong to the specs written at build time.
+It sets principles and constraints only. The Gradle module graph and dependency rules are in [topic 5](05-modules-repo-structure.md). Class names and call sequences belong to the specs written at build time.
 
 ## Decisions
 
@@ -32,7 +32,7 @@ It sets principles and constraints only. The Gradle module graph and dependency 
 | A13 | **Compose state holders are androidx `ViewModel`s** (in common source, per A4), each exposing one immutable UI state as a `StateFlow` and action methods. | Standard Jetpack practice, and common source lets web reuse them (A4). |
 | A14 | **SwiftUI uses Swift `@Observable` view models that call shared repositories and use cases (A1) directly.** They map shared domain models into their own view state. | Keeps Kotlin interop types out of SwiftUI views, so previews and view code stay plain Swift (A2). |
 | A15 | **SKIE bridges async APIs to Swift**: suspend functions become `async` with cancellation, `Flow` becomes `AsyncSequence`, and sealed types become exhaustively switchable in Swift. The Kotlin version is pinned to one SKIE supports. Kotlin's own Swift export replaces SKIE once it is stable and handles `Flow`. | Without a bridge, Swift sees callback-based wrappers with no cancellation and non-exhaustive class hierarchies instead of enums. KMP-NativeCoroutines covers async only, not enums. |
-| A16 | **The iOS framework exposes only domain models, repositories, use cases (A1), the session state (A24), the error types (A17), the factory (A21), the platform seam interfaces Swift implements, and any shared presenters (A3).** Local store entities, wire types (DS3), supabase-kt and sync internals are not visible to Swift. How exports are declared is topic 5's. | A small surface keeps the Swift API stable as internals change, and keeps the framework header small. |
+| A16 | **The iOS framework exposes only domain models, repositories, use cases (A1), the session state (A24), the error types (A17), the factory (A21), the platform seam interfaces Swift implements, and any shared presenters (A3).** Local store entities, wire types (DS3), supabase-kt and sync internals are not visible to Swift. How exports are declared is [topic 5's](05-modules-repo-structure.md) (M14). | A small surface keeps the Swift API stable as internals change, and keeps the framework header small. |
 
 ### Async work and errors
 
@@ -104,7 +104,7 @@ flowchart TB
 
 ## Boundaries with other topics
 
-- Gradle module graph, dependency rules, how the iOS framework declares its exports, and how the iOS app consumes it: topic 5 ([#6](https://github.com/marotta-jt/HearthLedger/issues/6)).
+- Gradle module graph, dependency rules, how the iOS framework declares its exports, and how the iOS app consumes it: [topic 5](05-modules-repo-structure.md).
 - Test tooling, including the DI graph test and the wasmJs compile check: topic 6 ([#7](https://github.com/marotta-jt/HearthLedger/issues/7)).
 - Configuration values per environment, and web hosting: topic 8 ([#8](https://github.com/marotta-jt/HearthLedger/issues/8)).
 - Logging and sync health: topic 7 (Phase 1).

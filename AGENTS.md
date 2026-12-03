@@ -29,6 +29,7 @@ State lives in GitHub, not in docs. Check, in order:
 - Diagrams are Mermaid (C4 levels for architecture).
 - This repo is public. Never commit real financial data, credentials, or tokens; fixtures must be synthetic.
 - Show the verifying command's output before claiming any work is done.
+- Before adding a module, a cross-module import or a Kotlin upgrade, read [topic 5's decisions](docs/architecture/05-modules-repo-structure.md#decisions).
 
 ## Agent skills
 
