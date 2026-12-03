@@ -4,7 +4,7 @@ Status: **designed** (grill-with-docs session for [#5](https://github.com/marott
 
 This doc covers how client code is layered, what each platform shares, where topic 3's sync pieces live, how async work and errors are modeled, how dependencies and configuration are wired, and how the client handles sessions. Terms follow [CONTEXT.md](../../CONTEXT.md). Decisions are numbered **A1…** so they stay distinct from topic 1's D1–D14, topic 2's S1–S24 and topic 3's DS1–DS17.
 
-It sets principles and constraints only. The Gradle module graph and dependency rules belong to topic 5 ([#6](https://github.com/marotta-jt/HearthLedger/issues/6)). Class names and call sequences belong to the specs written at build time.
+It sets principles and constraints only. The Gradle module graph and dependency rules are in [topic 5](05-modules-repo-structure.md). Class names and call sequences belong to the specs written at build time.
 
 ## Decisions
 
@@ -104,7 +104,7 @@ flowchart TB
 
 ## Boundaries with other topics
 
-- Gradle module graph, dependency rules, how the iOS framework declares its exports, and how the iOS app consumes it: topic 5 ([#6](https://github.com/marotta-jt/HearthLedger/issues/6)).
+- Gradle module graph, dependency rules, how the iOS framework declares its exports, and how the iOS app consumes it: [topic 5](05-modules-repo-structure.md).
 - Test tooling, including the DI graph test and the wasmJs compile check: topic 6 ([#7](https://github.com/marotta-jt/HearthLedger/issues/7)).
 - Configuration values per environment, and web hosting: topic 8 ([#8](https://github.com/marotta-jt/HearthLedger/issues/8)).
 - Logging and sync health: topic 7 (Phase 1).
